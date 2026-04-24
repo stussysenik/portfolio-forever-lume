@@ -1,0 +1,45 @@
+---
+layout: layouts/base.vto
+title: Talks
+description: Speaking engagements and interviews
+---
+
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Talks</h2>
+    <span class="section-count">{{ talks.length }} items</span>
+  </div>
+  <div class="works-list">
+    {{ for talk of talks }}
+    <div class="work-item">
+      <span class="work-date">{{ talk.year }}.{{ talk.month ? talk.month.toString().padStart(2, '0') : '00' }}</span>
+      <span class="work-title">{{ talk.title }}</span>
+      <div class="work-links">
+        {{ for link of talk.links }}
+        <a href="{{ link.url }}" class="work-link">{{ link.label }}</a>
+        {{ /for }}
+      </div>
+    </div>
+    {{ /for }}
+  </div>
+</section>
+
+<section class="section" style="margin-top: var(--space-3xl);">
+  <div class="section-header">
+    <h2 class="section-title">Interviews</h2>
+    <span class="section-count">{{ interviews.length }} items</span>
+  </div>
+  <div class="works-list">
+    {{ for item of interviews }}
+    <div class="work-item">
+      <span class="work-date">{{ item.year }}.{{ item.month ? item.month.toString().padStart(2, '0') : '00' }}</span>
+      <span class="work-title">{{ item.title }}</span>
+      <div class="work-links">
+        {{ for link of item.links }}
+        <a href="{{ link.url }}" class="work-link">{{ link.label }}</a>
+        {{ /for }}
+      </div>
+    </div>
+    {{ /for }}
+  </div>
+</section>

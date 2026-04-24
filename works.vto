@@ -1,0 +1,33 @@
+---
+layout: layouts/base.vto
+title: Works
+description: Selected works and experiments by Stüssy Senik
+---
+
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Works</h2>
+    <span class="section-count">{{ works.length }} items</span>
+  </div>
+  <div class="works-list">
+    {{ for work of works }}
+    <div class="work-item">
+      <span class="work-date">{{ work.year }}.{{ work.month ? work.month.toString().padStart(2, '0') : '00' }}</span>
+      <div>
+        <span class="work-title">
+          {{ if work.featured }}<span class="featured-badge {{ work.featured }}"></span>{{ /if }}
+          {{ work.title }}
+        </span>
+        {{ if work.category }}
+        <span class="work-category" data-cat="{{ work.category }}">{{ work.category }}</span>
+        {{ /if }}
+      </div>
+      <div class="work-links">
+        {{ for link of work.links }}
+        <a href="{{ link.url }}" class="work-link" target="_blank" rel="noopener">{{ link.label }}</a>
+        {{ /for }}
+      </div>
+    </div>
+    {{ /for }}
+  </div>
+</section>

@@ -1,0 +1,24 @@
+# Generated site
+_site/
+
+# Deno
+.deno/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (if any)
+node_modules/
+
+# Temp
+tmp/

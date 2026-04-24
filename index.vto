@@ -1,0 +1,77 @@
+---
+layout: layouts/base.vto
+title: Home
+description: Personal portfolio of Stüssy Senik — Design Engineer & Creative Producer
+---
+
+<section class="hero">
+  <div class="ascii-art" aria-hidden="true">
+    ╔═══════════════════════════════════════╗
+    ║  PORTFOLIO FOREVER — LUME EDITION     ║
+    ╚═══════════════════════════════════════╝
+  </div>
+  <h1 class="hero-name">{{ profile.name }}</h1>
+  <p class="hero-tagline">
+    {{ profile.taglines[0].text }}<br>
+    <span style="font-size: 0.85em; opacity: 0.7;">{{ profile.taglines[1].text }}</span>
+  </p>
+  <p class="hero-bio">{{ profile.shortBio }}</p>
+  <div class="hero-meta">
+    <span>{{ profile.location }}</span>
+    <span>·</span>
+    <span>{{ profile.available ? 'Available' : 'Focused' }}</span>
+    <span>·</span>
+    <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Selected Works</h2>
+    <span class="section-count">{{ works.length }} items</span>
+    <a href="/works/" class="font-mono text-subtle" style="margin-left:auto;font-size:var(--font-size-2xs);text-transform:uppercase;letter-spacing:var(--letter-spacing-wide);">View all →</a>
+  </div>
+  <div class="works-list">
+    {{ for work of works.slice(0, 7) }}
+    <div class="work-item">
+      <span class="work-date">{{ work.year }}.{{ work.month ? work.month.toString().padStart(2, '0') : '00' }}</span>
+      <div>
+        <span class="work-title">
+          {{ if work.featured }}<span class="featured-badge {{ work.featured }}"></span>{{ /if }}
+          {{ work.title }}
+        </span>
+        {{ if work.category }}
+        <span class="work-category" data-cat="{{ work.category }}">{{ work.category }}</span>
+        {{ /if }}
+      </div>
+      <div class="work-links">
+        {{ for link of work.links }}
+        <a href="{{ link.url }}" class="work-link" target="_blank" rel="noopener">{{ link.label }}</a>
+        {{ /for }}
+      </div>
+    </div>
+    {{ /for }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Skills</h2>
+  </div>
+  <div class="skills-grid">
+    {{ set categories = ['design', 'technology', 'art'] }}
+    {{ for cat of categories }}
+    <div>
+      <h3 class="skill-category-title">{{ cat }}</h3>
+      {{ for skill of skills.filter(s => s.category === cat) }}
+      <div class="skill-item">
+        <span class="skill-name">{{ skill.name }}</span>
+        <div class="skill-bar">
+          <div class="skill-bar-fill" style="width: {{ Math.round(skill.proficiency * 100) }}%"></div>
+        </div>
+      </div>
+      {{ /for }}
+    </div>
+    {{ /for }}
+  </div>
+</section>

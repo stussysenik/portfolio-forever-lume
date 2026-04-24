@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="minimal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} — {{ siteConfig.name }}</title>
+  <meta name="description" content="{{ description || siteConfig.tagline }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Crimson+Pro:wght@300;400;600&family=Space+Grotesk:wght@300;400;500;700&family=IBM+Plex+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="/" class="logo" aria-label="Home">
+          <span class="logo-mark">~</span>
+          <span class="logo-text">{{ siteConfig.name }}</span>
+        </a>
+        <nav class="main-nav" aria-label="Primary">
+          <ul class="nav-list">
+            {{ for link of navLinks }}
+            <li><a href="{{ link.url }}" class="nav-link{{ if url == link.url }} active{{ /if }}">{{ link.label }}</a></li>
+            {{ /for }}
+          </ul>
+        </nav>
+        <div class="header-controls">
+          <button class="control-btn" id="theme-toggle" aria-label="Cycle theme" title="T — Cycle theme">T</button>
+          <button class="control-btn" id="font-toggle" aria-label="Cycle font" title="F — Cycle font">F</button>
+          <button class="control-btn" id="cmd-toggle" aria-label="Open command palette" title="? or / — Command palette">?</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main">
+      {{ content }}
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-status">
+          <span class="status-indicator" aria-hidden="true"></span>
+          <span class="status-text">{{ profile.available ? 'AVAILABLE FOR WORK' : 'FOCUSED' }}</span>
+          <span class="footer-edition">ED. {{ profile.edition }}</span>
+        </div>
+        <div class="footer-social">
+          {{ for link of socialLinks }}
+          <a href="{{ link.url }}" class="social-link" target="_blank" rel="noopener">{{ link.label }}</a>
+          {{ /for }}
+        </div>
+        <div class="footer-meta">
+          <span>{{ profile.location }}</span>
+          <span>{{ profile.createdDate }}</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Command Palette -->
+  <div id="command-palette" class="command-palette" hidden>
+    <div class="palette-overlay"></div>
+    <div class="palette-panel">
+      <input type="text" class="palette-input" placeholder="Type a command... (e.g. g w)" autocomplete="off">
+      <ul class="palette-list">
+        <li data-cmd="g h"><kbd>g h</kbd> <span>Go home</span></li>
+        <li data-cmd="g w"><kbd>g w</kbd> <span>Go to works</span></li>
+        <li data-cmd="g t"><kbd>g t</kbd> <span>Go to talks</span></li>
+        <li data-cmd="g c"><kbd>g c</kbd> <span>Go to CV</span></li>
+        <li data-cmd="g p"><kbd>g p</kbd> <span>Go to process</span></li>
+        <li data-cmd="g x"><kbd>g x</kbd> <span>Go to terminal</span></li>
+        <li data-cmd="t"><kbd>t</kbd> <span>Cycle theme</span></li>
+        <li data-cmd="f"><kbd>f</kbd> <span>Cycle font</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>

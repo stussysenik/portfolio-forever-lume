@@ -1,0 +1,82 @@
+---
+layout: layouts/base.vto
+title: CV
+description: Curriculum Vitae — MENGXUAN "SENIK" ZOU
+---
+
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Curriculum Vitae</h2>
+  </div>
+
+  <div style="margin-bottom: var(--space-3xl);">
+    <h1 style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); margin-bottom: var(--space-sm);">{{ cvData.name }}</h1>
+    <p style="font-size: var(--font-size-lg); color: var(--color-text-secondary); margin-bottom: var(--space-md);">{{ cvData.jobTitle }}</p>
+    <p style="font-size: var(--font-size-sm); color: var(--color-text-muted); max-width: 720px; line-height: var(--line-height-relaxed);">{{ cvData.summary }}</p>
+    <div style="display:flex; gap: var(--space-md); margin-top: var(--space-md); flex-wrap: wrap;">
+      {{ for lang of cvData.languages }}
+      <span style="font-family: var(--font-mono); font-size: var(--font-size-2xs); color: var(--color-text-subtle);">{{ lang.name }}: {{ lang.level }}</span>
+      {{ /for }}
+    </div>
+  </div>
+
+  <div class="cv-section">
+    <h3 class="cv-section-title">Work Experience</h3>
+    {{ for exp of cvData.workExperience }}
+    <div class="cv-entry">
+      <span class="cv-entry-date">{{ exp.startDate }} — {{ exp.endDate }}</span>
+      <div class="cv-entry-body">
+        <div class="cv-entry-title">{{ exp.title }}</div>
+        <div class="cv-entry-org">{{ exp.organization }}</div>
+        <div class="cv-entry-location">{{ exp.location }}</div>
+        <p class="cv-entry-desc">{{ exp.description }}</p>
+        {{ if exp.highlights }}
+        <ul class="cv-highlights">
+          {{ for h of exp.highlights }}
+          <li>{{ h }}</li>
+          {{ /for }}
+        </ul>
+        {{ /if }}
+        {{ if exp.tools }}
+        <div class="cv-tools">
+          {{ for t of exp.tools }}
+          <span class="cv-tool">{{ t }}</span>
+          {{ /for }}
+        </div>
+        {{ /if }}
+      </div>
+    </div>
+    {{ /for }}
+  </div>
+
+  <div class="cv-section">
+    <h3 class="cv-section-title">Education</h3>
+    {{ for edu of cvData.education }}
+    <div class="cv-entry">
+      <span class="cv-entry-date">{{ edu.startDate }} — {{ edu.endDate }}</span>
+      <div class="cv-entry-body">
+        <div class="cv-entry-title">{{ edu.title }}</div>
+        <div class="cv-entry-org">{{ edu.organization }}</div>
+        <div class="cv-entry-location">{{ edu.location }}</div>
+        {{ if edu.description }}
+        <p class="cv-entry-desc">{{ edu.description }}</p>
+        {{ /if }}
+      </div>
+    </div>
+    {{ /for }}
+  </div>
+
+  <div class="cv-section">
+    <h3 class="cv-section-title">Awards</h3>
+    {{ for award of cvData.awards }}
+    <div class="cv-entry">
+      <span class="cv-entry-date">{{ award.startDate }}</span>
+      <div class="cv-entry-body">
+        <div class="cv-entry-title">{{ award.title }}</div>
+        <div class="cv-entry-org">{{ award.organization }}</div>
+        <p class="cv-entry-desc">{{ award.description }}</p>
+      </div>
+    </div>
+    {{ /for }}
+  </div>
+</section>

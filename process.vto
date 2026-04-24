@@ -1,0 +1,48 @@
+---
+layout: layouts/base.vto
+title: Process
+description: Behind-the-scenes methodology
+---
+
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Process</h2>
+  </div>
+
+  <p style="font-size: var(--font-size-lg); color: var(--color-text-secondary); max-width: 640px; line-height: var(--line-height-relaxed); margin-bottom: var(--space-3xl);">
+    A disciplined approach to creative work — observation, iteration, and obsessive attention to detail.
+  </p>
+
+  <div class="process-grid">
+    {{ for step of processSteps }}
+    <div class="process-card">
+      <div class="ascii-art" aria-hidden="true">{{ step.ascii }}</div>
+      <span class="process-number">{{ step.number }}</span>
+      <h3 class="process-title">{{ step.title }}</h3>
+      <p class="process-desc">{{ step.description }}</p>
+    </div>
+    {{ /for }}
+  </div>
+</section>
+
+<section class="section" style="margin-top: var(--space-4xl);">
+  <div class="section-header">
+    <h2 class="section-title">Tool Stack</h2>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-lg);">
+    {{ set cats = ['software', 'language', 'framework', 'hardware'] }}
+    {{ for cat of cats }}
+    <div>
+      <h3 style="font-family: var(--font-mono); font-size: var(--font-size-xs); text-transform: uppercase; letter-spacing: var(--letter-spacing-wider); color: var(--color-text-muted); margin-bottom: var(--space-md);">{{ cat }}</h3>
+      <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+        {{ for tool of tools.filter(t => t.category === cat) }}
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-xs) 0; border-bottom: var(--border-width) solid var(--border-color-subtle);">
+          <span style="font-size: var(--font-size-sm); color: var(--color-text);">{{ tool.name }}</span>
+          <span style="font-family: var(--font-mono); font-size: var(--font-size-3xs); text-transform: uppercase; color: var(--color-text-subtle);">{{ tool.expertise }}</span>
+        </div>
+        {{ /for }}
+      </div>
+    </div>
+    {{ /for }}
+  </div>
+</section>
