@@ -26,13 +26,10 @@ jobs:
       - name: Build site
         run: lume
 
-      - name: Load .env.local
-        run: |
-          DENO_DEPLOY_TOKEN=$(grep '^DENO_AUTH_TOKEN=' .env.local | cut -d= -f2-)
-          echo "DENO_DEPLOY_TOKEN=${DENO_DEPLOY_TOKEN}" >> $GITHUB_ENV
-
       - name: Deploy to Deno Deploy
         uses: denoland/deployctl@v1
+        env:
+          DENO_DEPLOY_TOKEN: ${{ secrets.DENO_DEPLOY_TOKEN }}
         with:
           project: portfolio-forever-lume
           entrypoint: serve.ts
