@@ -26,13 +26,10 @@ jobs:
       - name: Build site
         run: lume
 
+      - name: Install deployctl
+        run: deno install -A -f -g -n deployctl jsr:@deno/deployctl
+
       - name: Deploy to Deno Deploy
-        uses: denoland/deployctl@v1
         env:
           DENO_DEPLOY_TOKEN: ${{ secrets.DENO_DEPLOY_TOKEN }}
-        with:
-          project: portfolio-forever-lume
-          entrypoint: serve.ts
-          include: |
-            serve.ts
-            _site
+        run: deployctl deploy --prod --project=portfolio-forever-lume --include=serve.ts --include=_site serve.ts
