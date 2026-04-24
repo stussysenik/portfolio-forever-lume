@@ -1,0 +1,37 @@
+name: Deploy to Deno Deploy
+
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Install Lume
+        run: deno install -A -f -g -n lume https://deno.land/x/lume/cli.ts
+
+      - name: Build site
+        run: lume
+
+      - name: Deploy to Deno Deploy
+        uses: denoland/deployctl@v1
+        with:
+          project: portfolio-forever-lume
+          entrypoint: serve.ts
+          include: |
+            serve.ts
+            _site

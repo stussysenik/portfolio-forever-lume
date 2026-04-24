@@ -233,22 +233,31 @@ lume-portfolio-forever/
 
 ## Deployment
 
-The site is deployed to **Deno Deploy** as a static site.
+The site is deployed to **Deno Deploy** automatically via GitHub Actions on every push to `master`.
 
 **Deploy URL:** `https://portfolio-forever-lume.deno.dev`
 
-### Deploy Your Own
+### Automatic (GitHub Actions)
+
+1. Go to **Settings → Secrets and variables → Actions** in your GitHub repo.
+2. Add a new repository secret named `DENO_DEPLOY_TOKEN`.
+   - Get your token from [dash.deno.com/account#tokens](https://dash.deno.com/account#tokens).
+3. Push to `master`. The workflow in `.github/workflows/deploy.yml` will build and deploy automatically.
+
+### Manual
 
 ```bash
 # Build
 lume
 
-# Deploy with deployctl (optional)
+# Deploy with deployctl
 deno install -g -A jsr:@deno/deployctl
-deployctl deploy --prod --include=_site --project=your-project
+deployctl deploy --prod --project=portfolio-forever-lume --entrypoint=serve.ts --include=serve.ts --include=_site
 ```
 
-Or simply upload the `_site/` directory to any static host (Vercel, Netlify, Cloudflare Pages, S3, etc.).
+### Other Hosts
+
+Because this generates plain static HTML, you can also upload the `_site/` directory to **Vercel**, **Netlify**, **Cloudflare Pages**, **S3**, **GitHub Pages**, or any static host.
 
 ---
 
