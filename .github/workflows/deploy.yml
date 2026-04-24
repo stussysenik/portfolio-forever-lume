@@ -9,7 +9,6 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     permissions:
-      id-token: write
       contents: read
 
     steps:
@@ -28,7 +27,9 @@ jobs:
         run: lume
 
       - name: Load .env.local
-        run: grep -v '^#' .env.local >> $GITHUB_ENV || true
+        run: |
+          DENO_DEPLOY_TOKEN=$(grep '^DENO_AUTH_TOKEN=' .env.local | cut -d= -f2-)
+          echo "DENO_DEPLOY_TOKEN=${DENO_DEPLOY_TOKEN}" >> $GITHUB_ENV
 
       - name: Deploy to Deno Deploy
         uses: denoland/deployctl@v1
