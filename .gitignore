@@ -4,6 +4,9 @@ _site/
 # Deno
 .deno/
 
+# Local environment
+.env.local
+
 # Logs
 *.log
 

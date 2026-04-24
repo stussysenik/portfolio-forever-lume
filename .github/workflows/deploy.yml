@@ -27,6 +27,9 @@ jobs:
       - name: Build site
         run: lume
 
+      - name: Load .env.local
+        run: grep -v '^#' .env.local >> $GITHUB_ENV || true
+
       - name: Deploy to Deno Deploy
         uses: denoland/deployctl@v1
         with:

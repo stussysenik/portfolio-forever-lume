@@ -1,5 +1,9 @@
 {
   "imports": {
     "lume/": "https://deno.land/x/lume@v3.2.4/"
+  },
+  "tasks": {
+    "serve": "deno run --allow-net --allow-read --env-file=.env.local serve.ts",
+    "deploy": "deployctl deploy --prod --project=portfolio-forever-lume --include=serve.ts --include=_site"
   }
 }
