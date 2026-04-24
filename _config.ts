@@ -15,4 +15,7 @@ site.copy("robots.txt");
 site.copy("styles.css");
 site.copy("script.js");
 
+// Ignore non-page files
+site.ignore("README.md", "serve.ts", "install.sh", "install.bat", "docs");
+
 export default site;
